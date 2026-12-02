@@ -49,5 +49,20 @@ def solve1(input: str) -> int:
                   (acc[0] + distance[(acc[1], instruction)], instruction),
                   list(input), (0, "r"))[0]
 
+def optimize(input: str) -> str:
+    freq = {"r": 0, "o": 0, "y": 0, "g": 0, "b": 0, "v": 0}
+    for instruction in input:
+        freq[instruction] += 1
+    return ("r" * freq["r"] +
+            "v" * freq["v"] +
+            "b" * freq["b"] +
+            "g" * freq["g"] +
+            "y" * freq["y"] +
+            "o" * freq["o"])
+
+def solve2(input: str) -> int:
+    return solve1(optimize(input))
+
 input = slurp(sys.argv[1])[0].rstrip("\n")
 print(solve1(input))
+print(solve2(input))
