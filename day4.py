@@ -37,7 +37,7 @@ def solve1(input: list[str]) -> int:
     return n
 
 def solve2(input: list[str]) -> int:
-    return len(minimal_instructions("".join([barcode.rstrip("\n") for barcode in input])))
+    return len(minimal_instructions("".join(input)))
 
 input = slurp(sys.argv[1])
 print(solve1(input))

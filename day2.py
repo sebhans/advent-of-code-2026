@@ -63,6 +63,6 @@ def optimize(input: str) -> str:
 def solve2(input: str) -> int:
     return solve1(optimize(input))
 
-input = slurp(sys.argv[1])[0].rstrip("\n")
+input = slurp(sys.argv[1])[0]
 print(solve1(input))
 print(solve2(input))
