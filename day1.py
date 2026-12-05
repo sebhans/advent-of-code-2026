@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 import sys
-from pprint import pprint
 from aoc_utils import slurp
 
 def sorted_by_freq(input: list[str]) -> list[int]:

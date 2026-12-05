@@ -1,7 +1,5 @@
 #!/usr/bin/python3
 import sys
-from pprint import pprint
-from functools import reduce
 from aoc_utils import slurp, parse_map
 
 def solve1(input: list[str]) -> int:

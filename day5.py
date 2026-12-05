@@ -1,7 +1,6 @@
 #!/usr/bin/python3
 import sys
 from typing import Callable
-from pprint import pprint
 from aoc_utils import slurp
 
 def append_button(label: str) -> Callable[[int], int]:

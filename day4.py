@@ -1,8 +1,5 @@
 #!/usr/bin/python3
 import sys
-import re
-from typing import Iterable
-from pprint import pprint
 from aoc_utils import slurp
 
 def fold_instruction(a: str, b: str) -> str:
