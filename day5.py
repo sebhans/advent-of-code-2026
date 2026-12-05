@@ -54,5 +54,24 @@ def solve1(input: str) -> int:
         numbers |= new_numbers
     return sum(numbers)
 
+def cut(old: int, new: int) -> int:
+    return new if new < 10000 else old
+
+def length_limited(b: Callable[[int], int]) -> Callable[[int], int]:
+    return lambda value: cut(value, b(value))
+
+def solve2(input: str) -> int:
+    buttons = [length_limited(button_with_label(b.lstrip("[").rstrip("]"))) for b in input.split(" ")]
+    seen_numbers: set[int] = set()
+    seen_and_new_numbers = {0}
+    while len(seen_and_new_numbers) != len(seen_numbers):
+        seen_numbers = seen_and_new_numbers
+        new_numbers: set[int] = set()
+        for button in buttons:
+            new_numbers |= press(button, seen_numbers)
+        seen_and_new_numbers = seen_numbers | new_numbers
+    return sum(seen_numbers)
+
 input = slurp(sys.argv[1])[0]
 print(solve1(input))
+print(solve2(input))
