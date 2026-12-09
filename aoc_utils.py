@@ -3,3 +3,7 @@ def slurp(filename: str) -> list[str]:
 
 def parse_map(lines: list[str]) -> list[list[str]]:
     return [list(line) for line in lines]
+
+def print_map(matrix: list[list[str]]) -> None:
+    for line in matrix:
+        print(''.join(line))
